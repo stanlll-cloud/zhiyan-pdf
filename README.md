@@ -7,6 +7,19 @@
 
 全离线本地运行的桌面端（独立窗口）与网页版 PDF / 图片编辑工具。所有文档和图片均在本机处理，不上传任何外网服务器，适合改对账单、发票、合同、报价表、截图数字与日常版面文字。
 
+> [!TIP]
+> ### 🌐 稳定跨境网络与海外主机推荐（作者自用底座）
+>
+> [![Just My Socks 专线](https://img.shields.io/badge/%E6%90%AC%E7%93%A6%E5%B7%A5%E5%AE%98%E6%96%B9%E4%B8%93%E7%BA%BF-Just%20My%20Socks%20(CN2%20GIA)-e06c4e?style=for-the-badge)](https://justmysocks.net/members/aff.php?aff=39372)
+> [![BandwagonHost VPS](https://img.shields.io/badge/%E6%90%AC%E7%93%A6%E5%B7%A5%E5%AE%98%E6%96%B9%20VPS-BandwagonHost-2563eb?style=for-the-badge)](https://bandwagonhost.com/aff.php?aff=85048)
+>
+> - **✈️ 搬瓦工官方自营专线 — Just My Socks**：👉 [https://justmysocks.net/members/aff.php?aff=39372](https://justmysocks.net/members/aff.php?aff=39372)
+>   三网 CN2 GIA / 联通 AS9929 专线直连，稳定访问 GitHub Releases 下载与跨境办公，IP 异常自动无缝切换。
+> - **🖥️ 搬瓦工官方主机 — BandwagonHost VPS**：👉 [https://bandwagonhost.com/aff.php?aff=85048](https://bandwagonhost.com/aff.php?aff=85048)
+>   老牌稳定海外云服务器，自建出海办公服务、长期托管与高速网络首选。
+>
+> *通过上方链接购买可支持本项目持续免费更新与维护。*
+
 ---
 
 ## 一、桌面版直接下载（macOS / Windows 双版本）
