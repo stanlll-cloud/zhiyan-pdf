@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import threading
+import unicodedata
 import urllib.request
 from typing import Any
 
@@ -171,7 +172,8 @@ def run_smoke_test() -> int:
         d = fitz.open(stream=pdf_bytes, filetype="pdf")
         txt = d[0].get_text()
         d.close()
-        assert "独立打包软件自检" in txt, f"导出 PDF 未包含修改后中文: {txt!r}"
+        normalized_txt = unicodedata.normalize("NFKC", txt)
+        assert "独立打包软件自检" in normalized_txt, f"导出 PDF 未包含修改后中文: {txt!r}"
 
         # Also self-check PNG import + local OCR + image export
         import io as _io
