@@ -1,7 +1,7 @@
 # 纸砚 PDF · 本地离线 PDF & 图片编辑工作台
 
 [![Release](https://img.shields.io/badge/Release-v1.0.1-e06c4e?style=flat-square)](https://github.com/stanlll-cloud/zhiyan-pdf/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-2f2b28?style=flat-square)](https://github.com/stanlll-cloud/zhiyan-pdf/releases)
+[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-2f2b28?style=flat-square)](https://github.com/stanlll-cloud/zhiyan-pdf/releases)
 [![Offline](https://img.shields.io/badge/Privacy-100%25%20%E6%9C%AC%E5%9C%B0%E7%A6%BB%E7%BA%BF-16a34a?style=flat-square)](#%E6%A0%B8%E5%BF%83%E8%83%BD%E5%8A%9B)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776ab?style=flat-square)](requirements-desktop.txt)
 
@@ -22,14 +22,17 @@
 
 ---
 
-## 一、桌面版直接下载（macOS / Windows 双版本）
+## 一、桌面版直接下载（Linux / macOS / Windows）
 
 前往 **[Releases 下载页面](https://github.com/stanlll-cloud/zhiyan-pdf/releases/latest)** 或点击下方直链下载对应平台安装包：
 
 | 平台 | 适用架构 | 安装包文件 | 下载链接 |
 | :--- | :--- | :--- | :--- |
+| **Linux** | x86_64 | `纸砚PDF-Linux-x64` | [下载 Linux 版](https://github.com/stanlll-cloud/zhiyan-pdf/releases/latest) |
 | **macOS** | Apple Silicon (`arm64`) | `PDF-macOS-arm64.dmg` | [下载 macOS 版 (.dmg)](https://github.com/stanlll-cloud/zhiyan-pdf/releases/download/v1.0.1/PDF-macOS-arm64.dmg) |
 | **Windows** | Windows 10 / 11 (`x64`) | `PDF-Windows-x64.exe` | [下载 Windows 版 (.exe)](https://github.com/stanlll-cloud/zhiyan-pdf/releases/download/v1.0.1/PDF-Windows-x64.exe) |
+
+Linux 版本以单文件程序发布，需要系统提供 GTK 3、WebKit2GTK 4.1 和 Python GI 运行库。Ubuntu / Debian 可安装 `gir1.2-gtk-3.0`、`gir1.2-webkit2-4.1` 与 `python3-gi`。
 
 ### 首次打开系统提示说明
 
@@ -80,7 +83,7 @@
 ## 四、使用边界说明
 
 - **图片背景复杂度**：对于白底/纯色背景的银行账单、发票、表格和网页截图，实色背景采样覆盖效果自然；若图片包含照片纹理、强烈渐变或斜拍阴影，纯色遮盖会出现色差，可在顶部编辑栏手动微调「背景遮盖色」或配合右侧标注工具使用。
-- **Windows 纯图片 OCR**：Windows 端目前在本机 PATH 存在 `tesseract` 时会调用 Tesseract 执行图片 OCR；未安装 Tesseract 时，PDF 编辑、双字号金额对齐、图片导入与 PNG/JPG 导出等其余功能均开箱即用。
+- **Linux / Windows 纯图片 OCR**：Linux 与 Windows 端会在本机 PATH 存在 `tesseract` 时调用 Tesseract 执行图片 OCR；未安装 Tesseract 时，PDF 编辑、双字号金额对齐、图片导入与 PNG/JPG 导出等其余功能均可使用。
 
 ---
 
@@ -108,11 +111,20 @@ python3 server.py --port 8765
   chmod +x build_macos.sh
   ./build_macos.sh
   ```
+- **Linux**（生成 x86_64 单文件桌面程序）：
+  ```bash
+  chmod +x build_linux.sh
+  ./build_linux.sh
+  ```
+  Ubuntu / Debian 构建机需要先安装 GTK 3、WebKit2GTK 4.1 和 Python GI 开发依赖：
+  ```bash
+  sudo apt install python3-venv python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 libgtk-3-dev libwebkit2gtk-4.1-dev
+  ```
 - **Windows**（生成单文件 `.exe`，在 PowerShell 中运行）：
   ```powershell
   .\build_windows.ps1
   ```
-- **GitHub Actions 云端自动打包**：仓库已配置 `.github/workflows/build-release.yml`，推送 `v*` 标签或手动触发 `workflow_dispatch` 即可同时构建 macOS `.dmg` 与 Windows `.exe`。
+- **GitHub Actions 云端自动打包**：仓库已配置 `.github/workflows/build-release.yml`，推送 `v*` 标签或手动触发 `workflow_dispatch` 即可构建 Linux、macOS 与 Windows 桌面程序。
 
 ---
 
