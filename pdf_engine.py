@@ -1520,7 +1520,14 @@ def _ocr_via_tesseract(
 
     langs = "eng"
     try:
-        lp = subprocess.run([tess, "--list-langs"], capture_output=True, text=True, timeout=5)
+        lp = subprocess.run(
+            [tess, "--list-langs"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=5,
+        )
         avail = {ln.strip() for ln in (lp.stdout + "\n" + lp.stderr).splitlines()}
         if "chi_sim" in avail:
             langs = "chi_sim+eng"
@@ -1536,6 +1543,8 @@ def _ocr_via_tesseract(
             [tess, tmp_path, "stdout", "-l", langs, "--psm", "6", "tsv"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=20,
         )
         if proc.returncode != 0 or not proc.stdout:
